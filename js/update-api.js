@@ -27,7 +27,11 @@ window.addEventListener("load", () => {
         document.getElementById("previous-runs").innerHTML = previousUpdates;
         document.getElementById("current-run").innerHTML = currentUpdates;
 
-        window.anotherWebxdcUpdateListener(update);
+        // `setTimeout` to ensure that `anotherWebxdcUpdateListener` is assigned
+        // (by another script).
+        setTimeout(() => {
+            window.anotherWebxdcUpdateListener(update);
+        })
     }).then(() => {
         updatesInitialized = true;
         window.webxdc.sendUpdate({payload: { "update-api-test": "bar"}}, "test update");
