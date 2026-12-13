@@ -13,7 +13,7 @@ window.addEventListener("load", () => {
           // Yes, secure context is not inherent to Navigator, but most
           // features that require it belong to `navigator`, so...
           h("strong", {}, "isSecureContext: "),
-          h("span", { class: isSecureContext ? "" : "red" }, isSecureContext),
+          h("span", { class: window.isSecureContext ? "" : "red" }, window.isSecureContext),
           h("br"),
 
           // `crossOriginIsolated` is responsible for the availability
@@ -25,7 +25,7 @@ window.addEventListener("load", () => {
           // Feature request:
           // https://forum.delta.chat/t/support-sharedarraybuffer-crossoriginisolated/6034?u=wofwca
           h("strong", {}, "crossOriginIsolated: "),
-          h("span", {}, crossOriginIsolated),
+          h("span", {}, String(window.crossOriginIsolated)),
           h("br"),
 
           h("strong", {}, "User Agent: "), window.navigator.userAgent,
