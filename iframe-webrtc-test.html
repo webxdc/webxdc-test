@@ -10,6 +10,13 @@
         <script src="js/utils.js"></script>
     </head>
     <body>
+        <iframe id="iframe-regular" style="display: none"></iframe>
+        <div id="iframe-container" style="display: none"></div>
+        <iframe
+          id="iframe-allow-same-origin"
+          sandbox="allow-same-origin"
+          style="display: none"
+        ></iframe>
         <div class="card" id="webrtc-output"></div>
         <script src="js/webrtc.js"></script>
     </body>
