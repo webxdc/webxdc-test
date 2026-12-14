@@ -95,10 +95,10 @@ window.addEventListener("load", () => {
 
     /** @type {HTMLIFrameElement} */
     const iframeRegularEl = document.getElementById('iframe-regular');
-    const iframeRegularWindow = iframeRegularEl?.contentWindow;
+    const iframeRegularWindow = iframeRegularEl.contentWindow;
     /** @type {HTMLIFrameElement} */
     const iframeAllowSameOrigin = document.getElementById('iframe-allow-same-origin');
-    const iframeAllowSameOriginWindow = iframeAllowSameOrigin?.contentWindow;
+    const iframeAllowSameOriginWindow = iframeAllowSameOrigin.contentWindow;
     // This test is specifically designed to get the RTCPeerConnection object
     // before the injected script on android is run.
     // The script injected into Android's WebView from Tauri
@@ -107,25 +107,22 @@ window.addEventListener("load", () => {
     // after the iframe is constructed, before yeilding back to the JS
     // on the parent page which created the iframe.
     const iframeContainer = document.getElementById("iframe-container");
-    /** @type {Window | undefined} */
-    let iframeNotInitedWindow
-    if (iframeContainer) {
-        iframeContainer.innerHTML += "<iframe id=uninitiframe></iframe>"
-        iframeNotInitedWindow = uninitiframe.contentWindow;
-    }
+    iframeContainer.innerHTML += "<iframe id=uninitiframe></iframe>"
+    /** @type {Window | null} */
+    const iframeNotInitedWindow = uninitiframe.contentWindow;
     const tests = [
         ["RTCPeerConnection", () => window.RTCPeerConnection],
         ["mozRTCPeerConnection", () => window.mozRTCPeerConnection],
         ["webkitRTCPeerConnection", () => window.webkitRTCPeerConnection],
-        ["iframe allow-same-origin RTCPeerConnection", () => iframeAllowSameOriginWindow?.RTCPeerConnection],
-        ["iframe allow-same-origin mozRTCPeerConnection", () => iframeAllowSameOriginWindow?.mozRTCPeerConnection],
-        ["iframe allow-same-origin webkitRTCPeerConnection", () => iframeAllowSameOriginWindow?.webkitRTCPeerConnection],
-        ["iframe regular RTCPeerConnection", () => iframeRegularWindow?.RTCPeerConnection],
-        ["iframe regular mozRTCPeerConnection", () => iframeRegularWindow?.mozRTCPeerConnection],
-        ["iframe regular webkitRTCPeerConnection", () => iframeRegularWindow?.webkitRTCPeerConnection],
-        ["iframe regular uninitialized RTCPeerConnection", () => iframeNotInitedWindow?.RTCPeerConnection],
-        ["iframe regular uninitialized mozRTCPeerConnection", () => iframeNotInitedWindow?.mozRTCPeerConnection],
-        ["iframe regular uninitialized webkitRTCPeerConnection", () => iframeNotInitedWindow?.webkitRTCPeerConnection],
+        ["iframe allow-same-origin RTCPeerConnection", () => iframeAllowSameOriginWindow.RTCPeerConnection],
+        ["iframe allow-same-origin mozRTCPeerConnection", () => iframeAllowSameOriginWindow.mozRTCPeerConnection],
+        ["iframe allow-same-origin webkitRTCPeerConnection", () => iframeAllowSameOriginWindow.webkitRTCPeerConnection],
+        ["iframe regular RTCPeerConnection", () => iframeRegularWindow.RTCPeerConnection],
+        ["iframe regular mozRTCPeerConnection", () => iframeRegularWindow.mozRTCPeerConnection],
+        ["iframe regular webkitRTCPeerConnection", () => iframeRegularWindow.webkitRTCPeerConnection],
+        ["iframe regular uninitialized RTCPeerConnection", () => iframeNotInitedWindow.RTCPeerConnection],
+        ["iframe regular uninitialized mozRTCPeerConnection", () => iframeNotInitedWindow.mozRTCPeerConnection],
+        ["iframe regular uninitialized webkitRTCPeerConnection", () => iframeNotInitedWindow.webkitRTCPeerConnection],
     ];
     const elements = [];
     const testPromises = [];
